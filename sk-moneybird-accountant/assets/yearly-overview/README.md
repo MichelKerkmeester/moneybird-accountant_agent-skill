@@ -25,6 +25,8 @@ Keep figures out of the template. A filled copy belongs in the git-ignored works
 bash sk-moneybird-accountant/scripts/yearly-overview-template-test.sh
 ```
 
+Expected output: a `Result:` line with `0 failed`.
+
 ---
 
 ## 3. RELATED RESOURCES

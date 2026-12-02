@@ -25,6 +25,8 @@ Run the suite from the repository root:
 bash cli-jortt/cli/jortt-cli/tests/run-tests.sh
 ```
 
+Expected output: a `Result:` line with `0 failed`.
+
 ---
 
 ## 3. RELATED RESOURCES

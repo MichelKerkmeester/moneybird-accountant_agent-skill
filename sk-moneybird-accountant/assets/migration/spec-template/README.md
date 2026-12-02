@@ -33,6 +33,8 @@ python3 -I sk-moneybird-accountant/scripts/generate-plan-kit.py
 python3 -I sk-moneybird-accountant/scripts/generate-plan-kit.py --check
 ```
 
+Expected output: the `--check` run prints the file count and `generated files match`.
+
 ---
 
 ## 3. RELATED RESOURCES

@@ -35,6 +35,8 @@ python3 -I scripts/privacy-gate.py --tree
 python3 -I sk-moneybird-accountant/scripts/generate-plan-kit.py --check
 ```
 
+Expected output: `privacy-gate: clean` and then `generated files match`, each with its file count.
+
 ---
 
 ## 3. RELATED RESOURCES
