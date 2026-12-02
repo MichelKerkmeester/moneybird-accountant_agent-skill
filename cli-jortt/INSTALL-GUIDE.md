@@ -107,7 +107,7 @@ bash "cli-jortt/scripts/doctor.sh"
 bash "cli-jortt/cli/jortt-cli/tests/run-tests.sh"
 ```
 
-Expected: the doctor ends with `Mode: offline. No network calls were made.` and the CLI tests end with `Result: 28 passed, 0 failed`. The tests read the trimmed fixture under `cli/jortt-cli/tests/fixtures/` unless `JORTT_OPENAPI_FILE` names another Swagger file. They use fake credentials and a stub network, and make no network calls.
+Expected: the doctor ends with `Mode: offline. No network calls were made.` and the CLI tests end with `Result: 30 passed, 0 failed`. The tests read the trimmed fixture under `cli/jortt-cli/tests/fixtures/` unless `JORTT_OPENAPI_FILE` names another Swagger file. They use fake credentials and a stub network, and make no network calls.
 
 For live verification, use `jortt-cli whoami` after credentials and network access are ready. It prints only HTTP status and top-level field names.
 

@@ -140,7 +140,7 @@ Run from the repository root. The suite is offline and reads the trimmed fixture
 bash cli-jortt/cli/jortt-cli/tests/run-tests.sh
 ```
 
-Expected result: `Result: 28 passed, 0 failed`, including fault cases for Jortt exit codes 1, 2 and 6, plus the 401 and 429 retries and paging.
+Expected result: `Result: 30 passed, 0 failed`, including fault cases for Jortt exit codes 1, 2 and 6, plus the 401 and 429 retries and paging.
 
 ---
 

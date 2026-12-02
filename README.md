@@ -4,11 +4,13 @@
 [![License](https://img.shields.io/github/license/MichelKerkmeester/ai-accountant_moneybird?style=for-the-badge&color=7bd88f&labelColor=222222)](LICENSE)
 [![Last Commit](https://img.shields.io/github/last-commit/MichelKerkmeester/ai-accountant_moneybird?style=for-the-badge&color=5ad4e6&labelColor=222222)](https://github.com/MichelKerkmeester/ai-accountant_moneybird/commits/main)
 
-> Like it? https://buymeacoffee.com/michelkerkmeester
+> Like it? [Buy me a coffee](https://buymeacoffee.com/michelkerkmeester)
 
 &nbsp;
 
 ## 1. 📖 OVERVIEW
+
+**[What it helps with](#2--what-it-helps-with)** · **[Quick start](#4--quick-start)** · **[Adapting to another tool or market](#7--adapting-to-another-tool-or-market)** · **[FAQ](#11--faq)**
 
 Moneybird Accountant is an AI bookkeeping assistant for Moneybird. You open the folder in a terminal agent such as Claude Code, and the agent reads `AGENTS.md` and works as your bookkeeping assistant. It knows Dutch tax rules, uses guarded command line tools to read from and write to Moneybird, and has a migration mode for bringing your history over from another tool.
 
@@ -106,13 +108,15 @@ bash cli-moneybird/cli/moneybird-cli/tests/run-tests.sh
 | Check | Last line you should see |
 |---|---|
 | Jortt doctor | `Mode: offline. No network calls were made.` |
-| Jortt CLI tests | `Result: 28 passed, 0 failed` |
+| Jortt CLI tests | `Result: 30 passed, 0 failed` |
 | Moneybird doctor | `Doctor is read-only. Credential files were checked for presence only.` |
 | Moneybird guard tests | `Pass: 62  Fail: 0` |
 
 The Jortt tests read the trimmed API description fixture beside them, so they need no network and no cache. The Moneybird tests use a local stub.
 
 ### First use
+
+The [User Guide](USER-GUIDE.md) lists every step you take yourself, from setup to troubleshooting.
 
 Open the folder in a terminal agent that reads `AGENTS.md`. Then ask:
 
@@ -235,6 +239,7 @@ A passing local test does not prove a live connection. For Jortt, `jortt-cli who
 ├── AGENTS.md                             entry point, boundaries and privacy rules
 ├── LICENSE                               MIT license
 ├── SKILL.md                              the hub: picks the accountant, Moneybird CLI or Jortt CLI packet
+├── USER-GUIDE.md                         your own steps: setup, everyday requests, checks, updating and fixes
 ├── mode-registry.json                    the hub's packets and their routers
 ├── hub-router.json                       the hub's stage one signals and default packet
 ├── cli-jortt/
@@ -283,27 +288,27 @@ Both CLI skills and the main skill also carry a `changelog/` and a `benchmark/` 
 
 ## 11. ❓ FAQ
 
-**Q: Can the assistant file my VAT or income tax return (aangifte inkomstenbelasting)?**
+### Can the assistant file my VAT or income tax return (aangifte inkomstenbelasting)?
 
 No. You or your bookkeeper review and file every return. The assistant prepares the evidence.
 
-**Q: Do I need to migrate to use it?**
+### Do I need to migrate to use it?
 
 No. LIVE mode covers day-to-day bookkeeping, the VAT return (btw-aangifte), the yearly close and one-off questions without a migration.
 
-**Q: Does an outside model see my records?**
+### Does an outside model see my records?
 
 No. Record-level checks run on your machine. Outside seats receive filtered summaries only.
 
-**Q: Can I run the tests without an accounting login?**
+### Can I run the tests without an accounting login?
 
 Yes. The Moneybird tests use a stub and the Jortt tests use a local API description. Neither calls an accounting API.
 
-**Q: Does a passing test prove my API connection works?**
+### Does a passing test prove my API connection works?
 
 No. A connection needs separate current evidence from the relevant CLI. The default doctors and tests make no accounting API calls.
 
-**Q: Does it work outside the Netherlands?**
+### Does it work outside the Netherlands?
 
 Not as it ships. The tax knowledge covers the Dutch sole-trader system. Section 7 lists the parts to replace for another country.
 
@@ -311,27 +316,27 @@ Not as it ships. The tax knowledge covers the Dutch sole-trader system. Section 
 
 ## 12. 🔧 TROUBLESHOOTING
 
-**`jortt-cli` is not found**
+### `jortt-cli` is not found
 
 The CLI is not on your `PATH`. Run `bash cli-jortt/cli/jortt-cli/setup.sh` and apply the symlink command it prints.
 
-**`jortt-cli` says the API description is missing**
+### `jortt-cli` says the API description is missing
 
 The local cache is absent. Run `jortt-cli spec update` with network access. The offline tests do not need the cache.
 
-**A Moneybird list leaves out older records**
+### A Moneybird list leaves out older records
 
 Moneybird lists default to the current year. Pass an explicit period, such as `--filter period:YYYY`. For a complete bulk read, use the `sync` and `sync_fetch` actions.
 
-**A Moneybird read looks unchanged after a write**
+### A Moneybird read looks unchanged after a write
 
 The API can return cached data. Do not repeat the write. Check the write's own response, then confirm the record in a later synchronization read.
 
-**The guard blocks a write**
+### The guard blocks a write
 
 Exit 3 means `--confirm-write` is missing. Exit 4 means the target is not the pilot and `--production` is missing. Exit 5 means `--out` points outside the allowed `migration-workspace/` paths. Exit 6 means `MONEYBIRD_GUARD_READ_ONLY=1` is set. Keep that lock for read-only work. Exit 7 means the writer configuration folder is missing. Exit 8 means `--approval` is missing or its reference is not in the run journal. Exit 9 means the payload or attachment does not match the approved digest. Review the preview first, and write only after your approval.
 
-**You need a Jortt auditfile or a filed return**
+### You need a Jortt auditfile or a filed return
 
 The Jortt API does not provide them. Download them yourself from the Jortt UI.
 
@@ -339,6 +344,7 @@ The Jortt API does not provide them. Download them yourself from the Jortt UI.
 
 **System guides**
 
+- **[→ User Guide](USER-GUIDE.md)** - your own steps: setup, everyday requests, checks, updating and troubleshooting
 - **[→ Project Contract](AGENTS.md)** - routing, privacy boundaries and tool ownership
 - **[→ Hub](SKILL.md)** - the three packets and which one a request starts in
 - **[→ Core Skill](sk-moneybird-accountant/SKILL.md)** - mode selection and the matching workflow
@@ -368,8 +374,6 @@ The Jortt API does not provide them. Download them yourself from the Jortt UI.
 - **[→ Source Library](sk-moneybird-accountant/references/tax-rules/source-library.md)** - every external source the skills cite, by authority, with how an agent can reach it
 - **[→ Jortt to Moneybird Mapping](sk-moneybird-accountant/references/migration/jortt-to-moneybird-mapping.md)** - concept matches and migration traps
 
-&nbsp;
+**License**
 
-## 14. 📄 LICENSE
-
-This project uses the [MIT License](LICENSE).
+- **[→ MIT License](LICENSE)** - this project uses the MIT License

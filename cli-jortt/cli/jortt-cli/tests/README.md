@@ -51,7 +51,7 @@ Run from the repository root:
 bash cli-jortt/cli/jortt-cli/tests/run-tests.sh
 ```
 
-Expected result: `Result: 28 passed, 0 failed`.
+Expected result: `Result: 30 passed, 0 failed`.
 
 ---
 
