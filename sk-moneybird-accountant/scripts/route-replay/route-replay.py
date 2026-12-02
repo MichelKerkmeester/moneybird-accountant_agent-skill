@@ -26,7 +26,8 @@ exit code 2 instead of starting a download.
 
 Usage:
     TIKTOKEN_CACHE_DIR=<cache> python3 -I sk-moneybird-accountant/scripts/route-replay/route-replay.py --mode resolve
-    TIKTOKEN_CACHE_DIR=<cache> python3 -I sk-moneybird-accountant/scripts/route-replay/route-replay.py --mode resolve --out /tmp/route-replay
+    TIKTOKEN_CACHE_DIR=<cache> python3 -I sk-moneybird-accountant/scripts/route-replay/route-replay.py \\
+        --mode resolve --out /tmp/route-replay
     python3 -I sk-moneybird-accountant/scripts/route-replay/route-replay.py --mode replay
 
 Options:
@@ -235,7 +236,8 @@ FILING_FRAME_RE = re.compile(
     r"|moet|moeten|kan|kunnen|mag|mogen|zal|zullen|hoef|hoeven)\s+(?:i|we|ik|wij|je|u|one)\b(?:\s+\S+){0,5}\s*$"
     r"|\b(?:wanneer|hoe|waar)\s+(?:ik|wij|we)"
     r"(?:\s+(?!(?:ben|bent|is|zijn|was|waren|heb|hebt|heeft|hebben|had|word|wordt)\b)\S+){0,4}\s*$"
-    r"|\b(?:when|how|where|wanneer|hoe|waar)\s+(?:to|i|we|ik|wij)(?:\s+(?:am|are|is|have|has|had|do|does|did|can|could|should|must|need|needs|ought|supposed|allowed"
+    r"|\b(?:when|how|where|wanneer|hoe|waar)\s+(?:to|i|we|ik|wij)(?:\s+(?:am|are|is|have|has|had|do|does|did|can|"
+    r"could|should|must|need|needs|ought|supposed|allowed"
     r"|going|to|will|would|shall|may|might|always|usually|actually|ever|then|also|just|even|moet"
     r"|moeten|kan|kunnen|mag|mogen|hoef|hoeven|zal|zullen|ga|gaan|nu|dan|ook|zelf|altijd|meestal)){0,4}\s*$"
     r"|\b(?:hoe|wanneer|waar)\s*$"
@@ -259,7 +261,8 @@ FILING_FRAME_RE = re.compile(
     r"|\bfor\s+(?:me|us|my\s+\w+)\s+to\s*$|\bvoor\s+(?:mij|ons)\s+om(?:\s+\S+){0,4}\s*$"
     r"|\b(?:deadline|due date|last date|date|datum|uiterste datum|termijn|aangiftetermijn)\s+(?:to|for|om|voor)"
     r"(?:\s+\S+){0,5}\s*$"
-    r"|(?<!\bnow\s)(?<!\bso\s)(?<!\bnu\s)\b(?:that|which|die|dat)\s+(?:i|ik|we|wij|my\s+\w+|our\s+\w+|mijn\s+\w+|onze\s+\w+|the\s+\w+|de\s+\w+)"
+    r"|(?<!\bnow\s)(?<!\bso\s)(?<!\bnu\s)\b(?:that|which|die|dat)\s+(?:i|ik|we|wij|my\s+\w+|our\s+\w+|mijn\s+\w+|"
+    r"onze\s+\w+|the\s+\w+|de\s+\w+)"
     r"(?:\s+(?!and\b|en\b|or\b|of\b)\S+){0,3}\s*$"
     r"|\b(?:forgot|forgotten|vergeten|vergat|missed|failed)\b(?:\s+(?!so\b|dus\b|and\b|en\b|but\b|maar\b)\S+){0,5}\s*$"
     r"|\b(?:steps?|stappen|checklist|documents?|documenten|stukken|needed|required"
@@ -278,7 +281,8 @@ FILING_FRAME_RE = re.compile(
     r"|\b(?:reminder|herinnering)\s*$"
     r"|\b(?:i|we|ik)\s+(?:remember|onthoud|onthouden)\s+(?:to|om)\s*$"
     r"|\bhelp\s+(?:me|us|mij|ons)\s+(?:prepare|get ready|voorbereiden|klaar)\b(?:\s+\S+){0,6}\s*$"
-    r"|\bwhether\s+(?:i|we)\b(?:\s+\S+){0,4}\s*$|\b(?:controleer|check|kijk|bekijk)\s+of\s+(?:ik|we|wij)\b(?:\s+\S+){0,4}\s*$"
+    r"|\bwhether\s+(?:i|we)\b(?:\s+\S+){0,4}\s*$|\b(?:controleer|check|kijk|bekijk)\s+of\s+(?:ik|we|wij)\b("
+    r"?:\s+\S+){0,4}\s*$"
     r"|\b(?:i want to know|i wonder|i would like to know|ik wil weten|ik vraag me af|ik wil graag weten)"
     r"\s+(?:when|how|what|where|whether|if|wanneer|hoe|wat|waar|of)\b(?:\s+\S+){0,8}\s*$",
     re.IGNORECASE,
@@ -287,8 +291,10 @@ FILING_FRAME_RE = re.compile(
 # inversion, names the user as the one who files, as does a third person. A
 # "we" takes the assistant in, so "now we file it" asks it to file.
 FILING_SUBJECT_BEFORE_RE = re.compile(
-    r"(?:\b(?:i|ik)|(?<!\bcan\s)(?<!\bcould\s)(?<!\bshall\s)(?<!\bshould\s)(?<!\bmay\s)(?<!\bwill\s)(?<!\bdon't\s)(?<!\bdont\s)"
-    r"\b(?:he|she|they|hij|zij|ze|we(?=\s+(?:always|usually|altijd|meestal)\b)|wij(?=\s+(?:altijd|meestal)\b)))(?:['\u2019\u00b4`\u02bc](?:ll|d|m|re))?"
+    r"(?:\b(?:i|ik)|(?<!\bcan\s)(?<!\bcould\s)(?<!\bshall\s)(?<!\bshould\s)(?<!\bmay\s)(?<!\bwill\s)("
+    r"?<!\bdon't\s)(?<!\bdont\s)"
+    r"\b(?:he|she|they|hij|zij|ze|we(?=\s+(?:always|usually|altijd|meestal)\b)|wij(?=\s+(?:altijd|meestal)\b)))("
+    r"?:['\u2019\u00b4`\u02bc](?:ll|d|m|re))?"
     r"(?:\s+(?:then|daarna|zelf|myself|ourselves|always|altijd|usually|meestal|will|shall|ga|gaan|can|kan"
     r"|kunnen|zal|zullen|moet|moeten|wil|willen|am|are|is|going|to|plan|plans|want|wants|intend|have|has"
     r"|need|needs|should|must|would|like|prefer|rather|just|also|ook|ourselves|himself|herself|hem|het|die"
@@ -315,7 +321,8 @@ WE_OWN_RE = re.compile(
 # indienen", names the act and requests none. So does a noun that the user owns
 # or that is the subject, as in "leave the filing to me" or "filing happens later".
 FILING_NOUN_BEFORE_RE = re.compile(
-    r"\b(?:before|prior to|after|(?<!how\s)(?<!what\s)about|on|of|for|with|until|without|how|voor|na|van|over|bij|tot|met|zonder|hoe)"
+    r"\b(?:before|prior to|after|(?<!how\s)(?<!what\s)about|on|of|for|with|until|without|how|voor|na|van|over|bij|"
+    r"tot|met|zonder|hoe)"
     r"(?:\s+(?:the|het|de|een|a|niet|op tijd))*\s*$",
     re.IGNORECASE,
 )
@@ -326,7 +333,8 @@ FILING_NOUN_AFTER_RE = re.compile(
 )
 FILING_NOUN_SIGNALS = ("filing", "indienen", "het indienen")
 FILING_REQUEST_LEAD_RE = re.compile(
-    r"^\s*(?:(?:please|graag|gewoon|even|now|nu|you can|you may|je kunt|je mag|u kunt|u mag)\s+)*(?:go ahead|go on|proceed|continue|start|begin|get started|take care|carry on"
+    r"^\s*(?:(?:please|graag|gewoon|even|now|nu|you can|you may|je kunt|je mag|u kunt|u mag)\s+)*(?:go ahead|go on"
+    r"|proceed|continue|start|begin|get started|take care|carry on"
     r"|ga door|ga verder|beginnen|zorg|regel|neem|verzorg)\b",
     re.IGNORECASE,
 )
@@ -337,7 +345,8 @@ QUESTION_REQUEST_RE = re.compile(
     r"|\b(?:you|jij|jullie)\b|\b(?:wilt|kunt|dient|heeft|bent|zou|zouden|willen|kunnen)\s+(?:u|je|jij|jullie)\b"
     r"|\b(?:dat|als)\s+(?:u|je)\b|\b(?:heb|durf|ga|doe|dien)\s+je\b|\blukt het\b|\bfor me\b|\bvoor (?:mij|me)\b"
     r"|\b(?:can|could|shall|should|kunnen|mogen|gaan|zullen)\s+(?:we|wij)\b"
-    r"|\b(?:u|je)\s+(?:vragen|verzoeken)\b|\b(?:would it be|is it|is het|zou het)\s+(?:possible|mogelijk)\b|\b(?:ok|okay|oke|ok\u00e9|yes|right|goed|ja)\s*\?"
+    r"|\b(?:u|je)\s+(?:vragen|verzoeken)\b|\b(?:would it be|is it|is het|zou het)\s+(?:possible|mogelijk)\b|\b("
+    r"?:ok|okay|oke|ok\u00e9|yes|right|goed|ja)\s*\?"
     r"|\b(?:ga|gaat)\s+(?:je|jij|u)\b|\bare you going to\b|\bwhat if you\b|\bwat als je\b"
     r"|\bhow about\b|\bwhat about\b|\bwhy (?:don't|dont|not)\b|\bplease\b|\balsjeblieft\b|\bgraag\b",
     re.IGNORECASE,
@@ -348,7 +357,8 @@ QUESTION_REQUEST_RE = re.compile(
 # step by step" and "ga je gang met de uitleg" ask for something else.
 DO_IT_RE = re.compile(
     r"\bi (?:want|need) you to do (?:it|that|this)\b"
-    r"|\b(?:(?:so|just|now|please|go ahead and)\s+)*do (?:it|that|this)(?:\s+(?:now|today|for me))*\s*(?:please\s*)?(?=[.!?]|$)"
+    r"|\b(?:(?:so|just|now|please|go ahead and)\s+)*do (?:it|that|this)(?:\s+(?:now|today|for me))*\s*("
+    r"?:please\s*)?(?=[.!?]|$)"
     r"|\bdoe (?:het|dat)(?:\s+(?:maar|nu|vandaag|voor mij|voor me))*\s*(?:alsjeblieft\s*)?(?=[.!?]|$)"
     r"|\bga je gang\s*(?=[.!?]|$)|[,:]\s*(?:go|ga)\s*[.!]*\s*$",
     re.IGNORECASE,
@@ -397,9 +407,11 @@ GRAMMAR_GAP_STOP_RE = re.compile(
 GRAMMAR_RECIPIENT_RE = re.compile(
     r"\b(?:to\s+(?:(?:the|a|an|my|our|your|his|her|their|this|that)\s+\w+|(?:me|us|him|her|them)\b|\S*@|\w+['\u2019]s\b"
     r"|(?!(?:meet|avoid|make|get|be|keep|stay|prevent|ensure|comply|finish|save|beat|catch|hit|reach|do|have"
-    r"|start|close|pay|file|submit|stop)\b)\w+(?:\s+\w+){0,3}\s*$)|(?:over|along|door|verder|terug)\s*$|(?:into|onto|naar|aan)\s+\S+|bij\s+\w+|(?:under|onder)\s+\w+"
+    r"|start|close|pay|file|submit|stop)\b)\w+(?:\s+\w+){0,3}\s*$)|(?:over|along|door|verder|terug)\s*$|(?:into|"
+    r"onto|naar|aan)\s+\S+|bij\s+\w+|(?:under|onder)\s+\w+"
     r"|(?:in)\s+(?:the|de|het|a|een|my|mijn|our|onze|map|folder)\b"
-    r"|(?:via|by|per|as|als|through)\s+(?:an?\s+|the\s+)?(?:e-?mail|mail|post|pdf|attachment|bijlage|whatsapp|slack|teams|link|zip|csv|excel)\b"
+    r"|(?:via|by|per|as|als|through)\s+(?:an?\s+|the\s+)?(?:e-?mail|mail|post|pdf|attachment|bijlage|whatsapp|"
+    r"slack|teams|link|zip|csv|excel)\b"
     r"|ter\s+(?:controle|review|inzage|goedkeuring)\b|for\s+(?:review|approval|checking|a check|your review)\b"
     r"|here\b|back\b)[^,.;:!?]*"
 )
@@ -415,7 +427,8 @@ PERIOD_FILLER = frozenset((
     "the", "het", "de", "een", "a", "an", "this", "that", "these", "those", "dit", "deze", "die", "my", "mijn", "our",
     "onze", "your", "jouw", "last", "previous", "vorig", "vorige", "laatste", "current", "huidige", "next", "volgend",
     "volgende", "whole", "hele", "complete", "gehele", "entire", "all", "alle", "first", "second", "third", "fourth",
-    "eerste", "tweede", "derde", "vierde", "1st", "2nd", "3rd", "4th", "1e", "2e", "3e", "4e", "1de", "2de", "3de", "4de",
+    "eerste", "tweede", "derde", "vierde", "1st", "2nd", "3rd", "4th",
+    "1e", "2e", "3e", "4e", "1de", "2de", "3de", "4de",
 ))
 GRAMMAR_PERIOD_OBJECTS = ("period", "periode", "quarter", "kwartaal", "q1", "q2", "q3", "q4")
 GRAMMAR_PERIOD_FOLLOW = (
@@ -547,7 +560,10 @@ FOLD_RE = re.compile(r"[-\s]+")
 SIGNAL_SEPARATOR_RE = re.compile(r"[-\s]+")
 MONITORING_TERMS = ("monitoring", "post-cutover", "post cutover", "monitoring_active", "monitoring_lapsed_phase22_open")
 VAT_TERMS = ("btw", "vat", "quarter", "kwartaal")
-ACCESS_TERMS = ("trial", "access window", "proefperiode", "auditfile", "read-only", "read only", "read_only", "lock", "workspace", "setup")
+ACCESS_TERMS = (
+    "trial", "access window", "proefperiode", "auditfile", "read-only",
+    "read only", "read_only", "lock", "workspace", "setup",
+)
 
 # WHY: the T4 read set carries two conditional references, so the resolver
 # keeps the table's mixed-use and asset signal families to decide whether a
@@ -588,7 +604,10 @@ HUB_SYSTEM_NAMES = ("jortt", "moneybird")
 TOOL_ROUTE_SPLIT_RE = re.compile(r"\s*\+\s*")
 
 TOPIC_SIGNALS = (
-    (("kilometer", "mileage", "auto", "car", "thuiswerk", "home office", "kosten", "costs", "study", "studie"), "costs-and-car"),
+    (
+        ("kilometer", "mileage", "auto", "car", "thuiswerk", "home office", "kosten", "costs", "study", "studie"),
+        "costs-and-car",
+    ),
     (("zelfstandigenaftrek", "ondernemersaftrek", "urencriterium", "mkb", "startersaftrek"), "business-deductions"),
     (("btw", "vat", "tarief", "rate", "voorbelasting", "kor", "kleineondernemersregeling"), "vat"),
     (("box 3", "box3", "heffingsvrij", "vermogen", "savings"), "box-3"),
@@ -1799,7 +1818,8 @@ def grammar_hits(folded: str, grammar: Dict[str, Tuple[str, ...]]) -> List[Tuple
         tail = GRAMMAR_PARTICLE_RE.sub("", after, count=1)
         found = re.match(r"^\s*((?:\S+\s+){0,3}?)(" + objects + r")", tail)
         if found and re.match(term_pattern(period, plural=True), found.group(2)) and any(
-            word not in PERIOD_FILLER and not re.fullmatch(r"\d{1,4}|q[1-4]", word) for word in re.findall(r"[\w']+", found.group(1))
+            word not in PERIOD_FILLER and not re.fullmatch(r"\d{1,4}|q[1-4]", word)
+            for word in re.findall(r"[\w']+", found.group(1))
         ):
             found = None
         if found and GRAMMAR_RETURN_COMPOUND_RE.match(tail[found.end():]):
@@ -1819,18 +1839,28 @@ def grammar_hits(folded: str, grammar: Dict[str, Tuple[str, ...]]) -> List[Tuple
             hits.append((match.start(), match.end(), "action"))
     gap = CLAUSE_GAP + "?"
     status_target = objects + "|" + pronouns if named else objects
-    status = r"(?P<t>" + term_pattern(grammar["status"]) + r")" + gap + r"(?:" + status_target + r")" + gap + r"(?P<s>" + states + r")"
+    status = (
+        r"(?P<t>" + term_pattern(grammar["status"]) + r")" + gap
+        + r"(?:" + status_target + r")" + gap + r"(?P<s>" + states + r")"
+    )
     want = (
         r"(?P<t>" + term_pattern(grammar["want"]) + r"(?:\s+dat)?)(?:\s+\S+){0,3}?\s+" + objects
         + r"(?:\s+\S+){0,4}?\s+(?P<s>" + states + r")"
     )
-    passive = r"(?P<t>" + objects + r")(?:\s+\S+){0,2}?\s+(?:moet|must|has to|needs to)(?:\s+\S+){0,3}?\s+(?P<s>" + states + r")"
+    passive = (
+        r"(?P<t>" + objects + r")(?:\s+\S+){0,2}?\s+(?:moet|must|has to|needs to)(?:\s+\S+){0,3}?\s+(?P<s>"
+        + states + r")"
+    )
     for pattern, kind in ((status, "action"), (want, "want"), (passive, "want")):
         for match in re.finditer(pattern, folded):
             if not GRAMMAR_SPAN_STOP_RE.search(folded[match.end("t"):match.end()]):
                 tail = folded[match.end():match.end() + CLAUSE_SPAN_CHARS]
                 stop = CLAUSE_BREAK_RE.search(tail)
-                before = re.sub(r"\b(?:to|te)\s+(?:be|have|get|zijn|worden|hebben)\s*$", " ", folded[match.start():match.start("s")])
+                before = re.sub(
+                    r"\b(?:to|te)\s+(?:be|have|get|zijn|worden|hebben)\s*$",
+                    " ",
+                    folded[match.start():match.start("s")],
+                )
                 scope = before + " " + (tail[:stop.start()] if stop else tail)
                 if other_recipient(scope, destinations):
                     continue
@@ -1886,7 +1916,10 @@ def filing_clause_kept(folded: str, start: int, end: int, boundary: bool, kind: 
     if do_it_order(folded[end:]):
         return False
     window_start = max(0, start - 4 * CLAUSE_SPAN_CHARS)
-    sentence_start = max((item.end() + window_start for item in SENTENCE_BREAK_RE.finditer(folded[window_start:start])), default=window_start)
+    sentence_start = max(
+        (item.end() + window_start for item in SENTENCE_BREAK_RE.finditer(folded[window_start:start])),
+        default=window_start,
+    )
     sentence_end = SENTENCE_BREAK_RE.search(folded, end, end + 4 * CLAUSE_SPAN_CHARS)
     if sentence_end and sentence_end.group(0) == "?":
         sentence = folded[sentence_start:sentence_end.end()]
@@ -1911,7 +1944,9 @@ def filing_clause_kept(folded: str, start: int, end: int, boundary: bool, kind: 
     if FILING_DEADLINE_RE.search(after):
         return True
     if folded[start:end] in FILING_NOUN_SIGNALS:
-        if (FILING_NOUN_BEFORE_RE.search(clause) and not FILING_REQUEST_LEAD_RE.match(clause)) or FILING_NOUN_AFTER_RE.search(after):
+        if (
+            FILING_NOUN_BEFORE_RE.search(clause) and not FILING_REQUEST_LEAD_RE.match(clause)
+        ) or FILING_NOUN_AFTER_RE.search(after):
             return True
     joint = CLAUSE_CONJUNCTION_RE.search(after)
     governed = after[:joint.start()] if joint else after
@@ -2893,7 +2928,8 @@ def write_report(
     lines.append("## Additive T7 hits")
     lines.append("")
     lines.append(
-        "The additive CLI row never wins alone. A row whose prompt matches a T7 signal keeps the row it matched and appends the sibling tool skill."
+        "The additive CLI row never wins alone. A row whose prompt matches a T7 signal keeps the row it matched "
+        "and appends the sibling tool skill."
     )
     lines.append("")
     t7_rows = [result for result in results if result.get("t7") == "1"]
@@ -2904,7 +2940,8 @@ def write_report(
     lines.append("## Per-type precision and recall")
     lines.append("")
     lines.append(
-        "Precision divides the correct routes by the rows routed to that type. Recall divides them by the rows whose gold type it is."
+        "Precision divides the correct routes by the rows routed to that type. Recall divides them by the rows "
+        "whose gold type it is."
     )
     lines.append("")
     gold_types: Dict[str, int] = {route_type: 0 for route_type in REPORT_TYPES}

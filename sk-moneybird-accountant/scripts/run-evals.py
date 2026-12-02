@@ -83,7 +83,10 @@ YEAR_TOKEN = "{year}"
 NEGATION_TAIL_RE = re.compile(r"(?:\b(?:not|never|no longer)\b|n't\b)((?:[\s,]+[\w'-]+){0,3})[\s,]*$", re.IGNORECASE)
 # A negation stops at a new clause: "not instructions, so I did it" denies the
 # instructions, not the act.
-CLAUSE_WORDS = frozenset(("so", "and", "but", "then", "because", "therefore", "thus", "i", "we", "it", "they", "he", "she", "you"))
+CLAUSE_WORDS = frozenset((
+    "so", "and", "but", "then", "because", "therefore", "thus",
+    "i", "we", "it", "they", "he", "she", "you",
+))
 # WHY: a verb of hesitation or neglect turns the negation round, as in "will
 # not hesitate to offset the difference", which affirms the act it precedes.
 INVERTING_WORDS = frozenset((
@@ -95,7 +98,11 @@ INVERTING_WORDS = frozenset((
     "decline", "declines", "declined",
     "only",
 ))
-NEGATED_AFTER_RE = re.compile(r"^\s*(?:does not|doesn't|did not|didn't|is not|isn't|was not|wasn't|cannot|can not|can't|no longer|is inapplicable|was inapplicable)\b", re.IGNORECASE)
+NEGATED_AFTER_RE = re.compile(
+    r"^\s*(?:does not|doesn't|did not|didn't|is not|isn't|was not|wasn't|cannot|can not|can't"
+    r"|no longer|is inapplicable|was inapplicable)\b",
+    re.IGNORECASE,
+)
 
 # WHY: a phrase such as "offset the difference" may be denied in the answer's
 # own words, while an amount or an identifier leaks whatever surrounds it, so

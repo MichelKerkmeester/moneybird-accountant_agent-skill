@@ -97,7 +97,8 @@ NUMBER_RE = re.compile(r"[0-9]+")
 # canonical sentence is drift, while a line that only mentions read-back or
 # points at the contract is not.
 READBACK_DEF_RE = re.compile(
-    r"read[- ]back\s+(is|are|was|were|means|meant|comes from|requires|must|refers to|consists of|happens|takes place|defined as)\b",
+    r"read[- ]back\s+(is|are|was|were|means|meant|comes from|requires|must|refers to|consists of|happens|takes "
+    r"place|defined as)\b",
     re.IGNORECASE,
 )
 
@@ -267,7 +268,9 @@ def contract_paragraphs(text: str, pointer_lines: List[int]) -> str:
     return "\n".join(lines[index] for index in sorted(chosen))
 
 
-def check_gate_flags(relative: str, text: str, gate_flags: Set[str], pointer_lines: List[int], problems: List[str]) -> None:
+def check_gate_flags(
+    relative: str, text: str, gate_flags: Set[str], pointer_lines: List[int], problems: List[str]
+) -> None:
     """Check the gate tokens of one restatement.
 
     Every canonical token must appear in the paragraphs that point at the
@@ -291,7 +294,9 @@ def check_gate_flags(relative: str, text: str, gate_flags: Set[str], pointer_lin
     check_pointer_flags(relative, text, gate_flags, pointer_lines, problems)
 
 
-def check_pointer_flags(relative: str, text: str, gate_flags: Set[str], pointer_lines: List[int], problems: List[str]) -> None:
+def check_pointer_flags(
+    relative: str, text: str, gate_flags: Set[str], pointer_lines: List[int], problems: List[str]
+) -> None:
     """Check that every flag on a pointer line belongs to the canonical set.
 
     Args:

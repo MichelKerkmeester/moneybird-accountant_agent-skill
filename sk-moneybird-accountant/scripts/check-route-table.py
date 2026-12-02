@@ -25,8 +25,8 @@ exist, every registry packet has a SKILL.md whose name is its packetSkillName,
 the packetKind of its role and an active ROUTER.md that points back to it and
 ends with its machine router section, stage one names one default packet and
 no packet SKILL.md embeds a router again. The hub's packet links are read from
-the root SKILL.md and from the root ROUTER.md it links, when one exists. The script uses the Python standard library only and makes no network
-call.
+the root SKILL.md and from the root ROUTER.md it links, when one exists. The
+script uses the Python standard library only and makes no network call.
 
 Usage:
     python3 -I sk-moneybird-accountant/scripts/check-route-table.py
@@ -108,7 +108,8 @@ HELPER_LINES = (
     'CONTEXT = read_session_context("session-context.json")',
     "",
     "def discover_markdown_resources():",
-    '    return {p.relative_to(SKILL_ROOT).as_posix() for base in RESOURCE_BASES if base.exists() for p in base.rglob("*.md") if p.is_file()}',
+    '    return {p.relative_to(SKILL_ROOT).as_posix() for base in RESOURCE_BASES if base.exists() for p in '
+    'base.rglob("*.md") if p.is_file()}',
     "",
     "def _guard_in_skill(relative_path):",
     "    resolved = (SKILL_ROOT / relative_path).resolve()",
@@ -173,10 +174,15 @@ COVERAGE_VALUES = ("covered", "partial", "gap")
 
 ROW_RE = re.compile(r"^\|\s*(T\d+)\s*\|")
 BACKTICK_RE = re.compile(r"`([^`]*)`")
-BARE_PATH_RE = re.compile(r"(?<![\w/.~-])((?://|/|~/|\.\./)?(?:[\w.-]+/)*[\w.-]+\.(?:md|mdx|markdown|rst|adoc|html?|json|ya?ml|py|txt|csv))\b", re.IGNORECASE)
+BARE_PATH_RE = re.compile(
+    r"(?<![\w/.~-])((?://|/|~/|\.\./)?(?:[\w.-]+/)*[\w.-]+\."
+    r"(?:md|mdx|markdown|rst|adoc|html?|json|ya?ml|py|txt|csv))\b",
+    re.IGNORECASE,
+)
 YEAR_RE = re.compile(r"^\d{4}$")
 SECTION_RE = re.compile(
-    r"^(INTENT_SIGNALS|REQUIRED_READS|CONDITIONAL_READS|SECTION_TARGETS|PHASE_FILES|TOPIC_FILES|RESOURCE_MAP|LOADING_LEVELS) = \{$"
+    r"^(INTENT_SIGNALS|REQUIRED_READS|CONDITIONAL_READS|SECTION_TARGETS|PHASE_FILES|TOPIC_FILES|RESOURCE_MAP|"
+    r"LOADING_LEVELS) = \{$"
 )
 ENTRY_RE = re.compile(r'^    "(T\d+|tok:T\d+)": .*,$')
 HEADING_TEXT_RE = re.compile(r"^#{1,6}\s+(.*)$")
@@ -1018,7 +1024,10 @@ def check_hub(problems: List[str]) -> None:
         problems.append("hub-router.json needs a routerPolicy and a signals object")
         return
     if defaults and policy.get("defaultMode") != defaults[0]:
-        problems.append("hub-router.json defaultMode %s is not the registry default %s" % (policy.get("defaultMode"), defaults[0]))
+        problems.append(
+            "hub-router.json defaultMode %s is not the registry default %s"
+            % (policy.get("defaultMode"), defaults[0])
+        )
     if sorted(signals) != sorted(str(name) for name in names):
         problems.append("hub-router.json signals do not name the registry modes")
     for name, values in sorted(signals.items()):

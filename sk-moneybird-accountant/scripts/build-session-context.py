@@ -358,7 +358,9 @@ def read_dashboard(path: str) -> Dict[int, str]:
 # 5. PROJECTION
 # ───────────────────────────────────────────────────────────────
 
-def build_context(clock_utc: str, clock_source: str, interactive: bool, config: Any, dashboard: Dict[int, str]) -> Dict[str, Any]:
+def build_context(
+    clock_utc: str, clock_source: str, interactive: bool, config: Any, dashboard: Dict[int, str]
+) -> Dict[str, Any]:
     """Project the allowlisted fields from the clock, config and dashboard.
 
     Args:

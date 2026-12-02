@@ -16,6 +16,8 @@
 # WHY: the code comparison goes both ways and uses the numbers each surface names,
 # so a wide code such as 100 is caught just like a narrow one.
 # WHY: the script reads files only. It never calls the CLI and never opens a credential file.
+# WHY: -e stays off because a grep that matches nothing exits 1 inside the code
+# pipelines, and the comparison must still run and report that surface as empty.
 set -uo pipefail
 
 # ───────────────────────────────────────────────────────────────

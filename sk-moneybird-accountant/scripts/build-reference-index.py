@@ -332,6 +332,7 @@ def register_block(block_id: str) -> Callable[[BlockBuilder], BlockBuilder]:
     """
 
     def decorate(builder: BlockBuilder) -> BlockBuilder:
+        """Register the builder under the fence id and return it unchanged."""
         register_builder(block_id, builder)
         return builder
 
@@ -493,6 +494,7 @@ class FenceError(Exception):
     """One fence problem with the line it sits on and the reason."""
 
     def __init__(self, line: int, reason: str) -> None:
+        """Keep the line and reason, and format them into the message."""
         super().__init__("line %d: %s" % (line, reason))
         self.line = line
         self.reason = reason
@@ -1622,7 +1624,11 @@ def landing_text(files: List[Dict[str, Any]]) -> str:
     ]
     blocks = (
         ("2. TAX YEAR FOLDERS", years, "the twelve topic files and the headline figures of one tax year"),
-        ("3. TAX-RULE FILES", tax_files, "the general rules, the year index, the change overview and the source upkeep files"),
+        (
+            "3. TAX-RULE FILES",
+            tax_files,
+            "the general rules, the year index, the change overview and the source upkeep files",
+        ),
         ("4. MIGRATION FILES", migration, "the phase files, the mapping and the write contract"),
     )
     for heading, paths, note in blocks:
@@ -1936,7 +1942,8 @@ def year_changes_text(files: List[Dict[str, Any]]) -> str:
     lines = [
         "---",
         'title: "Year changes"',
-        'description: "Generated overview of the changes in every tax year, newest first, with the path to each year note."',
+        'description: "Generated overview of the changes in every tax year, newest first, with the path to each '
+        'year note."',
         'nav_label: "Year changes"',
         "trigger_phrases:",
         '  - "year changes overview"',
@@ -1949,11 +1956,13 @@ def year_changes_text(files: List[Dict[str, Any]]) -> str:
         "",
         "# Year changes",
         "",
-        "Generated overview of the changes in every tax year. Each section names the year note and repeats its authored bullets. The note owns the wording, so one edit moves both files.",
+        "Generated overview of the changes in every tax year. Each section names the year note and repeats its "
+        "authored bullets. The note owns the wording, so one edit moves both files.",
         "",
         "## 1. OVERVIEW",
         "",
-        "This reference gathers the changes in every tax year, newest first, with the path to each year note. Each year section repeats the authored bullets of that note, which owns the wording.",
+        "This reference gathers the changes in every tax year, newest first, with the path to each year note. Each"
+        " year section repeats the authored bullets of that note, which owns the wording.",
         "",
         "---",
         "",
@@ -2218,6 +2227,7 @@ def section_three_builder(spec: Dict[str, Any]) -> BlockBuilder:
     """
 
     def builder(files: List[Dict[str, Any]]) -> Dict[str, str]:
+        """Build the subsection body from the indexed files."""
         return section_three_bodies({file["path"]: file for file in files}, spec)
 
     return builder

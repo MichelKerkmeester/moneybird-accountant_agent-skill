@@ -275,7 +275,7 @@ else
     printf '  exit %s, interactive %s\n' "$status" "$(context_field "$CONTEXT" interactive)"
 fi
 
-CI= run_builder "$BASE_DIR" <&-
+CI='' run_builder "$BASE_DIR" <&-
 status=$?
 if [[ "$status" -eq 0 ]] && [[ "$(context_field "$CONTEXT" interactive)" = "false" ]]; then
     pass "interactive false with stdin closed"

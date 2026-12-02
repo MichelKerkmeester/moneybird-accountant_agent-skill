@@ -1683,9 +1683,17 @@ def watch(state_path: Optional[str], stored: Dict[str, Dict[str, Any]]) -> int:
                 state[url] = {
                     "http_status": status,
                     "etag": fetched["etag"] if fetched["etag"] is not None else recorded.get("etag"),
-                    "last_modified": fetched["last_modified"] if fetched["last_modified"] is not None else recorded.get("last_modified"),
+                    "last_modified": (
+                        fetched["last_modified"]
+                        if fetched["last_modified"] is not None
+                        else recorded.get("last_modified")
+                    ),
                     "digest": fetched["digest"] if fetched["digest"] is not None else recorded.get("digest"),
-                    "retrieved_at": fetched["retrieved_at"] if fetched["retrieved_at"] is not None else recorded.get("retrieved_at"),
+                    "retrieved_at": (
+                        fetched["retrieved_at"]
+                        if fetched["retrieved_at"] is not None
+                        else recorded.get("retrieved_at")
+                    ),
                 }
     if state_path:
         try:

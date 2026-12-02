@@ -198,7 +198,10 @@ def parse_rows(text: str, problems: List[str]) -> List[Dict[str, str]]:
     for line in rows[2:]:
         cells = split_cells(line)
         if len(cells) != len(EXPECTED_HEADER):
-            problems.append("row %r holds %d cells, expected %d" % (cells[0] if cells else line, len(cells), len(EXPECTED_HEADER)))
+            problems.append(
+                "row %r holds %d cells, expected %d"
+                % (cells[0] if cells else line, len(cells), len(EXPECTED_HEADER))
+            )
             continue
         data.append(dict(zip(EXPECTED_HEADER, cells)))
     if not data:

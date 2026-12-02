@@ -265,10 +265,24 @@ class GuardedRedirect(urllib.request.HTTPRedirectHandler):
     """Follow a redirect only to the same host under the address rules."""
 
     def __init__(self, origin: str) -> None:
+        """Remember the host of the indexed URL as the only allowed one."""
         super().__init__()
         self.origin_host = (urllib.parse.urlsplit(origin).hostname or "").lower()
 
-    def redirect_request(self, req, fp, code, msg, headers, newurl):  # type: ignore[override]
+    def redirect_request(  # type: ignore[override]
+        self,
+        req: urllib.request.Request,
+        fp: Any,
+        code: int,
+        msg: str,
+        headers: Any,
+        newurl: str,
+    ) -> Optional[urllib.request.Request]:
+        """Return the redirected request, or refuse a move off the host.
+
+        Raises:
+            RedirectRefused: The target leaves the host or the address rules.
+        """
         # WHY: the index gate checks the requested URL only, so a redirect to
         # another host or to plain HTTP would turn the reader into a general
         # fetcher. A same-host https move, such as a renamed file, is kept.
