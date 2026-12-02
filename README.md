@@ -1,3 +1,5 @@
+<div align="center">
+
 # Moneybird Accountant
 
 [![GitHub Stars](https://img.shields.io/github/stars/MichelKerkmeester/ai-accountant_moneybird?style=for-the-badge&logo=github&color=fce566&labelColor=222222)](https://github.com/MichelKerkmeester/ai-accountant_moneybird/stargazers)
@@ -6,11 +8,13 @@
 
 <a href="https://www.buymeacoffee.com/michelkerkmeester"><img src="https://raw.githubusercontent.com/MichelKerkmeester/skilled-agent-harness_spec-driven-loops/main/.github/buy-me-a-coffee.png" alt="Buy me a coffee" width="184" /></a>
 
+**[What it helps with](#2--what-it-helps-with)** · **[Quick start](#4--quick-start)** · **[Adapting to another tool or market](#7--adapting-to-another-tool-or-market)** · **[FAQ](#11--faq)**
+
+</div>
+
 &nbsp;
 
 ## 1. 📖 OVERVIEW
-
-**[What it helps with](#2--what-it-helps-with)** · **[Quick start](#4--quick-start)** · **[Adapting to another tool or market](#7--adapting-to-another-tool-or-market)** · **[FAQ](#11--faq)**
 
 Moneybird Accountant is an AI bookkeeping assistant for Moneybird. You open the folder in a terminal agent such as Claude Code, and the agent reads `AGENTS.md` and works as your bookkeeping assistant. It knows Dutch tax rules, uses guarded command line tools to read from and write to Moneybird, and has a migration mode for bringing your history over from another tool.
 
