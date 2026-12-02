@@ -128,8 +128,8 @@ LINK_RE = re.compile(r"\[([^\]]{2,160})\]\((https?://[^)\s]+)\)")
 TRAILING_RE = re.compile(r"[.,;:*]+$")
 
 # Badges, the donation link and the repository itself are not sources.
-SKIP_HOSTS = {"img.shields.io", "buymeacoffee.com"}
-SKIP_FRAGMENTS = ("MichelKerkmeester/ai-accountant_moneybird",)
+SKIP_HOSTS = {"img.shields.io", "buymeacoffee.com", "www.buymeacoffee.com"}
+SKIP_FRAGMENTS = ("MichelKerkmeester/ai-accountant_moneybird", "/.github/buy-me-a-coffee.png")
 
 # API and OAuth addresses are tool endpoints, never pages to read.
 ENDPOINT_HOSTS = {"api.jortt.nl", "app.jortt.nl", "mcp.jortt.nl"}
